@@ -1,7 +1,15 @@
 % !TEX program = lualatex
 % !TEX bibprogram = biber
 \documentclass[paper=b5j,fontsize=12Q,jafontsize=12Q,baselineskip=21Q]{jlreq}
-\usepackage[twoside,top=42truemm,bottom=17.75truemm,right=36truemm,left=18truemm]{geometry}
+
+\chardef\VerForGithub=1
+
+\ifcase\VerForGithub
+  % --- 0: 提出用設定 ---
+  \usepackage[twoside,top=42truemm,bottom=17.75truemm,right=36truemm,left=18truemm]{geometry}
+\or
+  % --- 1: GitHub用設定 ---
+\fi
 
 \usepackage{mathtools,amssymb,amsthm}
 \usepackage{autobreak}
@@ -49,7 +57,7 @@
 %layout
 
 \newif\iflayoutcheck
-\layoutchecktrue
+\layoutcheckfalse
 \definecolor{layoutcheckCyan}{cmyk}{0.2,0,0,0}
 \definecolor{layoutcheckMagenta}{cmyk}{0,0.2,0,0}
 \definecolor{layoutcheckCyanMagenta}{cmyk}{0.2,0.2,0,0}
@@ -230,6 +238,8 @@
 \end{align}
 になる。ただし、境界の影響を考えたくないから、周期境界条件$\sigma_{N+1}=\sigma_1$を課した。イメージとしては
 
+\ifcase\VerForGithub
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
   % 格子線
@@ -257,7 +267,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
   % 格子線
@@ -284,13 +295,16 @@
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 のような感じ。この図だと、$E=2J$になる。2次元の場合もおなじで、正方格子の場合は
 \begin{align}
   E\{\sigma\}=-J\sum_{i,j=1}^N\left(\sigma_{i,j}\sigma_{i,j+1}+\sigma_{i,j}\sigma_{i+1,j}\right),
 \end{align}
 のようになる。もちろん周期境界条件$\sigma_{i,N+1}=\sigma_{i,1},\sigma_{N+1,j}=\sigma_{1,j}$を課している。イメージは
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -326,7 +340,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
   % 格子線
@@ -360,7 +375,8 @@
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 こんな感じ。3次元以上や他の種類の格子でもおなじように定義する。
 
@@ -384,6 +400,8 @@
     \left[1-\sinh^{-4}(2\beta J)\right]^{1/8} & (\beta > \beta_c).
   \end{cases}\label{eq:spontaneous_magnetisation_2d_square_ising}
 \end{align}
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[x=4.6cm,y=3.0cm]
@@ -413,7 +431,8 @@
   };
 \end{tikzpicture}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[x=4.6cm,y=3.0cm]
   \pgfmathsetmacro{\betamax}{1.25}
@@ -441,7 +460,8 @@
     2次元正方格子イジング模型の自発磁化
   };
 \end{tikzpicture}
-\end{comment}
+
+\fi
 
 \end{center}
 \umen ええっ！？　こんなにカクッとしたグラフになるの！？
@@ -504,6 +524,8 @@
   Z&=2^{N\times N}\sum_{\{s\}}\left(\prod_{(ij)}\left[\delta(s_{ij},0)e^{-K}+\sinh K\right]\right)\cdot \prod_i\delta(s_{ia}+s_{ib}-s_{ic}-s_{id},0),\label{eq:distribution_function_ising_bond_sum}
 \end{align}
 と整理される。ここで$s_{ij}$についての和をとりたいけど、最後のクロネッカーのデルタがあるから独立に和をとれない。そこで、いま考えている正方格子の\textbf{双対格子}である正方格子上に、こんな変数$\mu_{ab}\in\{0,1\}$を導入する：
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[scale=2.0]
@@ -578,7 +600,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=2.0]
   % 元の格子
@@ -643,7 +666,7 @@
   \node[below right, text=red!75!black] at (0.5,-0.5) {$\mu_{cd}$};
 
   % 注釈
-  \node[font=\small, align=left] at (4.35,1.15)
+  \node[font=\small, align=left] at (3.0,1.15)
     {黒: もとの正方格子のスピン\\
      赤破線: 双対格子とそのスピン\\
      青: 中心スピン $\sigma_i$ に接続する4本のボンド};
@@ -652,7 +675,9 @@
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
+
 \umen 待って待って！　双対格子ってなに！？
 \\\hiron こんなふうに、格子にできる``面''の中心に点を置いて、それらを結んでできる新たな格子をもとの格子の双対格子という、よ。
 \\\umen なんで急にでてきたの！？
@@ -725,6 +750,8 @@
 の温度に対するグラフを描く。この値が温度に対してどう変わるかを考えてみよう。まず、高温ではスピンの結合が切れて磁化はほぼガウス分布になるから、$B\to3$に近づく。逆に低温ではスピンがほぼ系全体にわたる大きな塊になって$M=\pm1$の付近に分布するようになるから、$B\to1$に近づく。$B$
 を$K$の関数としてプロットしたものを、系の大きさを変えておなじグラフにプロットすると……こんなふうになる。
 
+\ifcase\VerForGithub
+
 \begin{figure}[H]
   \centering
   % width=\textwidth でページ幅に合わせる
@@ -732,6 +759,18 @@
   \caption{正方格子上のイジング模型のビンダー比}
   \label{fig:square_ising}
 \end{figure}
+
+\or
+
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/square_ising.png}
+  \caption{正方格子上のイジング模型のビンダー比}
+  \label{fig:square_ising}
+\end{figure}
+
+\fi
 
 \umen 全部おなじところで交わってる！
 \\\hiron そう。無限に大きい理想的な系ではビンダー比はステップ関数的に変化して、有限の系では系の大きさが大きいほど無限系でのグラフに近づくから、転移温度のところではちょうどすべてのグラフが一点で交わることになる。わかりやすいように、さっき手計算で求めた厳密な転移温度のところに縦線を引いておいた。ビンダー比が転移温度で系の大きさによらない定数になるのは、ふたつの理由によっている。ひとつは、(\ref{eq:binder_ratio})が\textbf{スケールによらない無次元量}になるから。もうひとつは、転移温度でのイジング模型が\textbf{スケール不変}な模型になるから。------実はより強く、このとき系は\textbf{共形不変}な模型になっている。つまり、系のサンプルを1つとってきたときに、スピンの大きな塊も小さな塊も同程度の頻度で観測されるという性質がある。このように、有限サイズの系での数値実験の情報から無限に大きい理想的な系の情報を得る方法を\textbf{有限サイズスケーリング}、およびそれを用いた解析という。有限サイズスケーリングに用いられる観測量はビンダー比だけじゃなくて他にもあって、転移温度以外の系の情報を得ることもできる\footnote{たとえば、このあとの\ref{subsection:triangle_and_honeycomb_lattice_ising}節の最後で話すような臨界指数などが得られる。}から、興味があったら調べてみて、ね。……そろそろ休憩を終わって次の話に行ってもいいかな。
@@ -742,6 +781,8 @@
 \subsection{三角格子と蜂の巣格子}
 \label{subsection:triangle_and_honeycomb_lattice_ising}
 \hiron こんどは正方格子じゃなくて、三角格子と蜂の巣格子の上でのイジング模型について考える。三角格子と蜂の巣格子っていうのは、こんな感じの格子。三角格子は文字どおり三角形による平面の敷き詰めになっている。蜂の巣格子は六角形による平面の敷き詰めだけど、``六角格子''とはあまり言わずに、蜂の巣格子って呼ぶ。ちょっとわかりづらいけど、``蜂の巣格子''って呼ぶわりに、六角形の中じゃなくて頂点に変数が棲んでいる、よ。このふたつの格子はこんなふうに、互いに双対格子の関係になっている。さっきまでの正方格子とちがって、自分自身が双対格子になっているわけじゃないから注意して、ね。
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
@@ -830,12 +871,13 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
   \pgfmathsetmacro{\h}{sqrt(3)/2}
 
-  \node[font=\small] at (1.5,4.2) {三角格子};
+  \node[font=\small] at (1.5,3.2) {三角格子};
 
   \draw[gray!65] (0,0) -- (3,0);
   \draw[gray!65] (0.5,\h) -- (2.5,\h);
@@ -864,7 +906,7 @@
   \draw[->, line width=0.9pt] (3.5,1.5) -- (5.8,1.5);
   \node[font=\small, align=center] at (4.65,2.35) {各面の中心に\\対応する頂点};
 
-  \node[font=\small] at (8.0,4.2) {双対格子（蜂の巣格子）};
+  \node[font=\small] at (8.0,3.2) {双対格子（蜂の巣格子）};
   \begin{scope}[xshift=6cm]
     \draw[gray!35] (0,0) -- (3,0);
     \draw[gray!35] (0.5,\h) -- (2.5,\h);
@@ -917,13 +959,16 @@
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 この格子の上でのイジング模型の厳密な転移温度を正方格子のときとおなじように求めてみよう。実は、(\ref{eq:distribution_function_ising})からスタートしてまったくおなじ計算をたどることで、(\ref{eq:dual_temperature_ising})にあたる、
 \begin{align}
   \coth K_{\mathrm{triangle}}=\exp\left(2K^\ast_{\mathrm{honeycomb}}\right),\label{eq:dual_temperature_ising_triangle_honeycomb}
 \end{align}
 が得られる。正方格子では1つのサイトに対して隣接するサイトが4つだから(\ref{eq:FT_site_expression})-(\ref{eq:distribution_function_ising_bond_sum})にでてくる$s_{ia}+s_{ib}-s_{ic}-s_{id}$の部分は項が4つだったけど、三角格子のときは隣接サイトが6つあるから項も6つになるところだけが変わるから注意して、ね\footnote{もちろんここの詳細が気になるなら演習問題だ、よ。}。こんどは双対格子が自分自身とおなじ格子になっていないから、(\ref{eq:dual_temperature_ising_triangle_honeycomb})から直接は転移温度を求めることができない。そこで\textbf{star-triangle変換}、または\textbf{Y-$\Delta$変換}と呼ばれるうまいトリックを使う。こんなふうに、双対変換後の蜂の巣格子で1つおきにサイトを抜き出した副格子の上で、スピンの状態について和をとってしまう。そうすると残った格子はもとの格子とおなじ形の三角格子になって、分配関数も三角格子のイジング模型のものになるから温度の比較ができるようになる。
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
@@ -1043,7 +1088,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
   % 単位ベクトルの成分（計算用）
@@ -1161,7 +1207,8 @@
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 \begin{center}
 \begin{tikzpicture}[scale=1.05]
@@ -1240,6 +1287,8 @@
 
 正方格子のときとおなじようにモンテカルロシミュレーションで数値実験した結果があるから見ておこう。
 
+\ifcase\VerForGithub
+
 \begin{figure}[H]
   \centering
   % width=\textwidth でページ幅に合わせる
@@ -1254,6 +1303,25 @@
   \caption{蜂の巣格子上のイジング模型のビンダー比}
   \label{fig:honeycomb_ising}
 \end{figure}
+
+\or
+
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/triangular_ising.png}
+  \caption{三角格子上のイジング模型のビンダー比}
+  \label{fig:triangular_ising}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/honeycomb_ising.png}
+  \caption{蜂の巣格子上のイジング模型のビンダー比}
+  \label{fig:honeycomb_ising}
+\end{figure}
+
+\fi
 
 格子の種類を変えてもビンダー比のグラフはちゃんと転移点で交わることがわかる。
 
@@ -1378,6 +1446,8 @@
 \end{align}
 になる、よ。
 
+\ifcase\VerForGithub
+
 \begin{figure}[H]
   \centering
   % width=\textwidth でページ幅に合わせる
@@ -1421,6 +1491,54 @@
   \caption{蜂の巣格子上の4状態ポッツ模型のビンダー比}
   \label{fig:honeycomb_q4_potts}
 \end{figure}
+
+\or
+
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/square_q3_potts.png}
+  \caption{正方格子上の3状態ポッツ模型のビンダー比}
+  \label{fig:square_q3_potts}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/triangular_q3_potts.png}
+  \caption{三角格子上の3状態ポッツ模型のビンダー比}
+  \label{fig:triangular_q3_potts}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/honeycomb_q3_potts.png}
+  \caption{蜂の巣格子上の3状態ポッツ模型のビンダー比}
+  \label{fig:honeycomb_q3_potts}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/square_q4_potts.png}
+  \caption{正方格子上の4状態ポッツ模型のビンダー比}
+  \label{fig:square_q4_potts}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/triangular_q4_potts.png}
+  \caption{三角格子上の4状態ポッツ模型のビンダー比}
+  \label{fig:triangular_q4_potts}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  % width=\textwidth でページ幅に合わせる
+  \includegraphics[width=\textwidth]{picture/honeycomb_q4_potts.png}
+  \caption{蜂の巣格子上の4状態ポッツ模型のビンダー比}
+  \label{fig:honeycomb_q4_potts}
+\end{figure}
+
+\fi
 
 これでポッツ模型についても理解を深めることができた。つぎはちょっとだけ、反強磁性の場合の話を考えてみよう。
 
@@ -1517,6 +1635,8 @@
 \\\chinan そもそも三角形1つの時点で無理だと思いますわ！
 \\\hiron ふふ……千奈の言うとおり、三角格子上の反強磁性イジング模型はすべてのボンドについてエネルギーを低い状態にすることができない。このことを、模型が\textbf{フラストレーションを持つ}という。もちろんこれは、三角格子が正方格子や蜂の巣格子のように二部グラフではないこと、それにともなってさっきみたいに副格子をとってスピンを反転させることで強磁性の場合に帰着できないことに対応している。じゃあこの模型の基底状態、つまりいちばんエネルギーが低い状態はどんなふうになっているかというと……たとえばこんなふうに構成できる。まず、三角格子を\textbf{3つの}副格子に分解する：
 
+\ifcase\VerForGithub
+
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
   % 正三角形の高さ h = sqrt(3)/2
@@ -1600,7 +1720,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=1.2]
   % 正三角形の高さ h = sqrt(3)/2
@@ -1683,7 +1804,8 @@
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 3つの副格子をA, B, C とする。副格子Aのスピンは$+1$, Bのスピンは$-1$にする。Cのスピンはそれぞれ好きなように決めていい。さっき確認したように、どの三角形についてもフラストレーションがあるから、これが基底状態の1つになる。このような状態がどのくらいあるかというと、系のスピンの数を$N$としたとき、だいたい$2^{N/3}$個くらいあることになる。実はこのパターン以外にも基底状態はあるから\footnote{興味があったらどんなパターンがあるか考えてみて、ね。}、基底状態の数はもうすこし多くなるけど、とにかく、この模型の基底状態には指数関数的に大きな数の縮退があることになる。強磁性のときの基底状態は全部$+$か全部$-$の2通りしかなかったから、これは決定的なちがい。そういう理由で、三角格子上の反強磁性イジング模型は有限温度で相転移しないことが知られている。ちなみに、この模型は基底状態の縮退数を厳密に求めることができて、サイト数$N$の系の基底状態の縮退数を$\Lambda_N$とすると、
 \begin{align}
@@ -1786,6 +1908,8 @@
 \end{align}
 で与えられる。$q$個の状態をとるというところはポッツ模型とおなじだけど、ポッツ模型では「隣り合うスピンがおなじ状態か、ちがうか」だけでエネルギーが決まっていたのに対し、クロック模型ではおなじ状態、ちがうけど近い状態、ぜんぜんちがう状態……などに段階的にエネルギーの差がある。これを円周上を離散的にうごくパラメータ、つまりは時計の針に見立ててクロック模型と呼んでいる。
 
+\ifcase\VerForGithub
+
 \begin{center}
 \begin{tikzpicture}[scale=1.1,>=stealth]
   \draw[gray!75, thick] (0,0) circle (1.5);
@@ -1835,90 +1959,58 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
-\begin{tikzpicture}[scale=1.2]
-  % 正三角形の高さ h = sqrt(3)/2
-  \pgfmathsetmacro{\h}{sqrt(3)/2}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+  \draw[gray!50] (0,0) circle (1.5);
+  \fill[black] (0,0) circle (1.4pt);
 
-  % ==========================================
-  % 格子と頂点の描画（はみ出さないようにクリップ）
-  % ==========================================
-  \begin{scope}
-    \clip (-0.7, -0.5) rectangle (5.7, 3.8);
+  \foreach \ang/\lab in {0/0,45/1,90/2,135/3,180/4,225/5,270/6,315/7} {
+    \draw[gray!35] (0,0) -- (\ang:1.5);
+    \fill[blue!70] (\ang:1.5) circle (1.6pt);
+    \node[font=\scriptsize] at (\ang:1.82) {$\frac{\lab\pi}{4}$};
+  }
 
-    % --- 線の描画 ---
-    % 3方向の結合をループで一気に描画します
-    \foreach \m in {-3,...,7} {
-      \foreach \n in {-3,...,7} {
-        \pgfmathsetmacro{\x}{\m + \n*0.5}
-        \pgfmathsetmacro{\y}{\n*\h}
-        
-        \pgfmathsetmacro{\xOne}{\m+1 + \n*0.5}
-        \pgfmathsetmacro{\yOne}{\n*\h}
-        \pgfmathsetmacro{\xTwo}{\m + (\n+1)*0.5}
-        \pgfmathsetmacro{\yTwo}{(\n+1)*\h}
-        \pgfmathsetmacro{\xThree}{\m-1 + (\n+1)*0.5}
-        \pgfmathsetmacro{\yThree}{(\n+1)*\h}
+  \draw[very thick,red!80,->] (0,0) -- (45:1.18);
+  \node[red!80!black,above] at (45:0.72) {$\theta_i\ $};
 
-        \draw[gray!45] (\x, \y) -- (\xOne, \yOne);
-        \draw[gray!45] (\x, \y) -- (\xTwo, \yTwo);
-        \draw[gray!45] (\x, \y) -- (\xThree, \yThree);
+  \begin{scope}[xshift=4.7cm,yshift=-0.7cm]
+    \foreach \x in {0,1,2} {
+      \foreach \y in {0,1,2} {
+        \fill[black] (\x,\y) circle (1.2pt);
+      }
+    }
+    \foreach \x in {0,1} {
+      \foreach \y in {0,1,2} {
+        \draw[gray!50] (\x,\y) -- (\x+1,\y);
+      }
+    }
+    \foreach \x in {0,1,2} {
+      \foreach \y in {0,1} {
+        \draw[gray!50] (\x,\y) -- (\x,\y+1);
       }
     }
 
-    % --- 頂点（3つの副格子）の描画 ---
-    \foreach \m in {-3,...,7} {
-      \foreach \n in {-3,...,7} {
-        \pgfmathsetmacro{\x}{\m + \n*0.5}
-        \pgfmathsetmacro{\y}{\n*\h}
-        
-        % 副格子の判定：(m - n) mod 3 と同等の計算
-        % 負の数に対する剰余を避けるため十分大きな3の倍数を足しています
-        \pgfmathsetmacro{\c}{int(mod(\m + 2*\n + 300, 3))}
+    \draw[very thick,blue!80,->] (0,0) -- ++(45:0.42);
+    \draw[very thick,blue!80,->] (1,0) -- ++(90:0.42);
+    \draw[very thick,blue!80,->] (2,0) -- ++(135:0.42);
+    \draw[very thick,blue!80,->] (0,1) -- ++(0:0.42);
+    \draw[very thick,blue!80,->] (1,1) -- ++(45:0.42);
+    \draw[very thick,blue!80,->] (2,1) -- ++(180:0.42);
+    \draw[very thick,blue!80,->] (0,2) -- ++(315:0.42);
+    \draw[very thick,blue!80,->] (1,2) -- ++(270:0.42);
+    \draw[very thick,blue!80,->] (2,2) -- ++(225:0.42);
 
-        \ifnum\c=0
-          % 副格子A: 赤い丸
-          \fill[red!80] (\x, \y) circle (3pt);
-        \fi
-        \ifnum\c=1
-          % 副格子B: 青い四角
-          \fill[blue!80] (\x-0.1, \y-0.1) rectangle (\x+0.1, \y+0.1);
-        \fi
-        \ifnum\c=2
-          % 副格子C: 緑の三角
-          \fill[green!70!black] (\x, \y+0.13) -- (\x-0.12, \y-0.08) -- (\x+0.12, \y-0.08) -- cycle;
-        \fi
-      }
-    }
+    \node[font=\small] at (1, -0.55) {各格子点に離散的な角度変数が載る};
   \end{scope}
-
-  % ==========================================
-  % 凡例の描画
-  % ==========================================
-  \begin{scope}[xshift=6.2cm, yshift=1.6cm]
-    % 凡例の枠
-    \draw[gray!50, rounded corners] (-0.3, -1.2) rectangle (2.1, 0.9);
-    
-    % 副格子A（赤丸）
-    \fill[red!80] (0, 0.3) circle (3pt);
-    \node[font=\small, right] at (0.3, 0.3) {副格子 A};
-
-    % 副格子B（青四角） 中心を(0, -0.2)に設定
-    \fill[blue!80] (-0.1, -0.3) rectangle (0.1, -0.1);
-    \node[font=\small, right] at (0.3, -0.2) {副格子 B};
-
-    % 副格子C（緑三角） 中心を(0, -0.7)に設定
-    \fill[green!70!black] (0, -0.57) -- (-0.12, -0.78) -- (0.12, -0.78) -- cycle;
-    \node[font=\small, right] at (0.3, -0.7) {副格子 C};
-  \end{scope}
-
   \node[above, align=center, font=\small\bfseries] at (current bounding box.north) {
-    三角格子の3副格子分解
+    $q$-状態クロック模型のイメージ（例：$q=8$）
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 いくつか小さい$q$の値について、この模型がどんな振る舞いをするか調べてみよう。まず$q=2$の場合だけど、これは容易にわかるとおりイジング模型とまったく等価になる。つぎに$q=3$の場合だけど、これも結局、「隣どうしのスピンがおなじか、ちがうか」だけでエネルギーが決まるから$q=3$ポッツ模型と等価であることがわかる。そしてつぎに$q=4$の場合だけど------。
 \\\textbf{千奈・佑芽 } ？
@@ -2004,6 +2096,8 @@
 \end{align}
 という$(\mathbb Z_2\times\mathbb Z_2)\rtimes\mathbb Z_2$対称性がある。系を記述する秩序変数は、$\langle\sigma\rangle,\langle\tau\rangle$に加えて、$\langle\sigma\tau\rangle$も必要になる。正方格子の場合、この模型の相図はこんなふうになる：
 
+\ifcase\VerForGithub
+
 \begin{center}
 \begin{tikzpicture}[scale=4.5, >=stealth]
   \begin{scope}
@@ -2085,9 +2179,9 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
-{\bfseries アシュキン・テラー模型の相図}\par\vspace{5pt}
 \begin{tikzpicture}[scale=4.5, >=stealth]
   \begin{scope}
   % クリップして描画領域を制限
@@ -2200,7 +2294,8 @@
   };
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 この相図にはいくつか興味深い点がある。まず、Baxter 相と呼ばれる部分秩序相が存在すること。この相では、$\sigma$と$\tau$それぞれは秩序化していないけど、$\sigma$と$\tau$の向きが揃い、$\langle\sigma\tau\rangle$が0でない値をとる。反Baxter 相も同様。つぎに、特殊なパラメータの場合に、簡単な模型に帰着するラインがある。$U=0$の線上ではこの模型は独立な2つのイジング模型に帰着する。これはエネルギーの式を見れば明らかだ、ね。$K=0$の場合も同様に、$\sigma\tau\eqqcolon\mu$を変数とするイジング模型に帰着する。そしてもうひとつ、$K=U$のときは実は4状態ポッツ模型と等価になる。これはすこしだけ非自明だけど、4つの状態$(\sigma_i,\tau_i)=(\pm1,\pm1)$が隣どうしのサイトでおなじときはエネルギーが$-3K$, ちがうときは$K$という2つの値しかとらないことからわかる。この事実はもともと模型が持っていた$(\mathbb Z_2\times\mathbb Z_2)\rtimes\mathbb Z_2$対称性が対称群$S_4$に``格上げ''されることに相当する。
 
@@ -2301,6 +2396,8 @@
 \subsubsection{頂点模型の双対性}
 \hiron 実は、頂点模型にもクラマース・ワニエ双対性のような双対性がある。それを見てみよう。まず、こんなふうに、右向きと上向きの矢印を跨ぐようにおなじイジング的なスピンを、左向きと下向きの矢印を跨ぐように異なるスピンを置いてみる。ただし、全部のスピンを一斉に反転する自由度があるからここでは図の左下を$+$としている。このスピンの置きかたは、各頂点に入射する矢印が偶数個だからできることに注意して、ね。
 
+\ifcase\VerForGithub
+
 \begin{center}
 \begin{tikzpicture}[x=1.8cm,y=1.8cm,>=stealth,line width=0.9pt]
   \tikzset{
@@ -2388,7 +2485,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[x=1.8cm,y=1.8cm,>=stealth,line width=0.9pt]
   \tikzset{
@@ -2471,7 +2569,8 @@
   \node[lbl] at (5.1,-1.85) {$d_2$};
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 そして、ある頂点の周りの4つのスピンを右上から反時計回りに$\sigma_{v1},\sigma_{v2},\sigma_{v3},\sigma_{v4}$として、パリティ変数$\mu$と$\nu$を
 \begin{align}
@@ -2565,6 +2664,8 @@
   Z\propto\sum_{\{\sigma\}}\sum_{\{\mu\}}\prod_{(ij)}\prod_{(pq)}\exp(K\sigma_i\sigma_j)\left[\delta(\mu_p,\mu_q)\exp(-K-U\sigma_i\sigma_j)+\sinh(K+U\sigma_i\sigma_j)\right],
 \end{align}
 という形になる。ただし、$\sigma$はもとの格子、$\mu$は双対格子上に載っている。そうするとこの模型は、さっきのように矢印とイジングスピンの対応を考えることで、斜め45度に傾いた、一辺の長さが$1/\sqrt2$の正方格子上の頂点模型と考えることができる。
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95, >=stealth]
@@ -2721,7 +2822,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=0.95, >=stealth]
 
@@ -2872,7 +2974,8 @@
 
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 \chinan こんどは斜めの格子が出てきましたわ！
 \\\hiron ふふ、この変換はわたしもほんとうにすごいと思う。8頂点模型での対応するパラメータは、
@@ -2993,6 +3096,8 @@
 正方格子の6頂点模型では$\Delta$というパラメータで相が決定されていたけど、20頂点模型でも同様に相が決定され、強誘電相・無秩序相・反強誘電相の3つの相からなる、よ。
 
 最後に蜂の巣格子での頂点模型を考えよう。蜂の巣格子のサイトの配位数は3で、つまりは奇数だから、これまでの他の格子のようにアイスルールや入射する矢印が偶数本というルールを課すことができない。そこで、対称性も考慮に入れて「2-in-1-outと1-in-2-outの重みを$a$、3-inと3-outの重みを$b$」というルールを課した蜂の巣格子上の8頂点模型を考えると、この模型は実は厳密に解くことができる。こんなふうに蜂の巣格子のボンドを結んで\textbf{かごめ格子}をつくる：
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0, >=stealth]
@@ -3137,7 +3242,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=1.0, >=stealth]
 
@@ -3280,7 +3386,8 @@
 
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 すると、蜂の巣格子上の8頂点模型はかごめ格子上のイジング模型と完全に等価になる。結合定数は$a,b$を使って、
 \begin{align}
@@ -3291,6 +3398,8 @@
 \\\hiron 個人的にはこの格子じたいはあまり好きじゃない。
 \\\umen 格子に好きとか嫌いとかあるんだ……。
 \\\hiron いままでに見てきた格子とちがってシンプルじゃないし、こういうのを考えだすとキリがないから。ちなみにかごめ格子も、しょせんは2次元の一様な格子だから他の格子とおなじように解くことができて、厳密な転移温度が求まる。これはそんなに難しくないけどすこしおもしろいテクニックを使うからここでやってみよう。まず、\textbf{装飾蜂の巣格子}というのを用意する。これは、こんなふうに蜂の巣格子の各ボンド上にもスピン変数が載っているような格子。
+
+\ifcase\VerForGithub
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1, >=stealth]
@@ -3427,7 +3536,8 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{comment}
+\or
+
 \begin{center}
 \begin{tikzpicture}[scale=1.1, >=stealth]
 
@@ -3557,7 +3667,8 @@
 
 \end{tikzpicture}
 \end{center}
-\end{comment}
+
+\fi
 
 この格子の上で、結合定数$K$を持つイジング模型を考える。ここで、装飾蜂の巣格子でもとの蜂の巣格子のほうのスピンの部分和をとるとかごめ格子に、逆にボンド上のスピンの和をとると蜂の巣格子になることに注意しよう。頂点スピンを$\tau$, ボンド上のスピンを$\sigma$で書くことにして、蜂の巣格子の結合定数を$K_1$, かごめ格子の結合定数を$K_2$とする。$\sigma$の部分和を先にとると、
 \begin{align}
